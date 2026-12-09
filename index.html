@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caixa Ciências em Ação — Água e seus Estados Físicos</title>
+  <meta name="description" content="Recurso didático físico e digital destinado ao ensino de Ciências, com atividades sobre os estados físicos da água e suas transformações.">
+  <meta name="theme-color" content="#0b3a5b">
+  <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/atkinson-hyperlegible-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/preferencias.js"></script>
+  <script src="js/comum.js" defer></script>
+  <script src="js/libras.js" defer></script>
+  <script src="js/inicio.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/leitura.js" defer></script>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho__barra">
+      <a class="marca" href="./" aria-current="page">
+        <span class="marca__gota"><svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#gota"/></svg></span>
+        <span class="marca__texto">
+          <span class="marca__titulo" data-projeto-campo="titulo">Caixa Ciências em Ação</span>
+          <span class="marca__subtitulo" data-projeto-campo="subtitulo">Água e seus Estados Físicos</span>
+        </span>
+      </a>
+      <div class="tamanho-texto" role="group" aria-labelledby="rotulo-tamanho" data-controle-tamanho hidden>
+        <span class="tamanho-texto__rotulo" id="rotulo-tamanho">Tamanho do texto</span>
+        <button type="button" class="botao-tamanho" data-tamanho="menos"><span aria-hidden="true">A−</span><span class="visualmente-oculto">Diminuir texto</span></button>
+        <button type="button" class="botao-tamanho" data-tamanho="padrao"><span aria-hidden="true">A</span><span class="visualmente-oculto">Texto no tamanho padrão</span></button>
+        <button type="button" class="botao-tamanho" data-tamanho="mais"><span aria-hidden="true">A+</span><span class="visualmente-oculto">Aumentar texto</span></button>
+        <p class="visualmente-oculto" aria-live="polite" data-tamanho-anuncio></p>
+      </div>
+    </div>
+    <div class="onda" aria-hidden="true"></div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="container">
+
+      <section class="abertura" aria-labelledby="titulo-pagina">
+        <h1 id="titulo-pagina" data-projeto-campo="titulo">Caixa Ciências em Ação</h1>
+        <p class="abertura__subtitulo" id="subtitulo-projeto" data-projeto-campo="subtitulo">Água e seus Estados Físicos</p>
+        <p class="abertura__descricao" id="descricao-projeto" data-projeto-campo="descricao">Recurso didático físico e digital destinado ao ensino de Ciências, com atividades sobre os estados físicos da água e suas transformações.</p>
+
+        <!-- Apresentação gravada (MP3), com o mesmo reprodutor das atividades e das cartas (js/audio.js),
+             na variante compacta da página inicial (player--inicio): botão e barra à vista,
+             voltar, recomeçar, avançar e velocidade em "Mais opções" -->
+        <div class="abertura__ouvir ouvir" id="secao-audio" role="group" aria-labelledby="titulo-audio">
+          <h2 class="visualmente-oculto" id="titulo-audio">Ouvir a apresentação</h2>
+          <div class="player player--inicio" id="player" hidden>
+            <audio data-audio-elemento preload="none"></audio>
+            <button type="button" class="botao botao--principal" id="audio-tocar" data-audio-tocar>
+              <svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#tocar"/></svg>
+              <span data-texto>Ouvir a apresentação</span>
+            </button>
+            <div class="player__progresso">
+              <label class="visualmente-oculto" for="audio-barra">Posição do áudio</label>
+              <input type="range" class="player__barra" id="audio-barra" data-audio-barra min="0" max="0" step="1" value="0" disabled>
+              <div class="player__tempo" aria-hidden="true">
+                <span id="audio-atual" data-audio-atual>0:00</span>
+                <span id="audio-total" data-audio-total>--:--</span>
+              </div>
+              <button type="button" class="player__mais" id="audio-mais" aria-expanded="false" aria-controls="audio-opcoes" data-expansivel>
+                <svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#mais"/></svg>
+                <span class="visualmente-oculto">Mais opções do áudio</span>
+              </button>
+            </div>
+            <div class="player__linha" id="audio-opcoes" hidden>
+              <div class="player__controles" role="group" aria-label="Controles do áudio">
+                <button type="button" class="botao" id="audio-voltar" data-audio-voltar disabled>
+                  <svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#voltar"/></svg><span>Voltar<span class="visualmente-oculto"> 10 segundos</span></span>
+                </button>
+                <button type="button" class="botao" id="audio-recomecar" data-audio-recomecar disabled>
+                  <svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#recomecar"/></svg><span>Recomeçar</span>
+                </button>
+                <button type="button" class="botao" id="audio-avancar" data-audio-avancar disabled>
+                  <svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#avancar"/></svg><span>Avançar<span class="visualmente-oculto"> 10 segundos</span></span>
+                </button>
+              </div>
+              <div class="velocidade">
+                <label for="audio-velocidade">Velocidade</label>
+                <select id="audio-velocidade" data-audio-velocidade>
+                  <option value="0.75">Mais devagar</option>
+                  <option value="1" selected>Normal</option>
+                  <option value="1.25">Mais rápido</option>
+                </select>
+              </div>
+            </div>
+            <p class="player__status" id="audio-status" data-audio-status role="status"></p>
+          </div>
+
+          <div class="aviso aviso--info" id="audio-indisponivel" hidden>
+            <svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#aviso"/></svg>
+            <p id="audio-indisponivel-texto"></p>
+          </div>
+
+          <!-- Reserva: a voz do aparelho só aparece se o MP3 faltar ou falhar ao carregar (js/audio.js).
+               Lê a apresentação e o "Como usar os QR Codes". -->
+          <div class="voz-reserva" data-leitura data-leitura-reserva data-leitura-fonte="#titulo-pagina, #subtitulo-projeto, #descricao-projeto, #titulo-como-funciona, .passo strong, .passo p" hidden>
+            <p class="voz-reserva__ajuda" id="titulo-leitura">Você pode ouvir o texto com a voz do celular ou do computador.</p>
+            <div class="controles-voz" role="group" aria-labelledby="titulo-leitura">
+              <button type="button" class="botao botao--leitura" data-leitura-alternar>
+                <svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#falar"/></svg>
+                <span data-texto>Ouvir texto</span>
+              </button>
+              <button type="button" class="botao" data-leitura-parar disabled>
+                <svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#parar"/></svg>
+                <span>Parar</span>
+              </button>
+            </div>
+            <div class="velocidade">
+              <label for="leitura-velocidade">Velocidade da voz</label>
+              <select id="leitura-velocidade" data-leitura-velocidade>
+                <option value="0.75">Mais devagar</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Mais rápido</option>
+              </select>
+            </div>
+            <p class="voz-reserva__nota" data-leitura-voz></p>
+            <p class="player__status" role="status" data-leitura-status></p>
+          </div>
+        </div>
+      </section>
+
+      <noscript>
+        <div class="aviso aviso--erro"><p>Para ver as atividades, ative o JavaScript no navegador.</p></div>
+      </noscript>
+
+      <section class="secao" aria-labelledby="titulo-jogos">
+        <h2 id="titulo-jogos">As atividades</h2>
+        <p class="secao__introducao">A caixa tem três atividades, com 26 cartas no total.</p>
+        <p class="aviso aviso--info" id="jogos-carregando">Carregando as atividades…</p>
+        <ul class="jogos" id="lista-jogos" hidden></ul>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-como-funciona">
+        <h2 id="titulo-como-funciona">Como usar os QR Codes</h2>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo__icone"><svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#qrcode"/></svg></span>
+            <div><strong>1. Escaneie o QR Code</strong><p>Aponte a câmera do celular ou do tablet para o QR Code impresso na carta. A página daquela carta abre no navegador.</p></div>
+          </li>
+          <li class="passo">
+            <span class="passo__icone"><svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#fone"/></svg></span>
+            <div><strong>2. Leia ou ouça</strong><p>A página mostra o texto da carta e tem um botão para ouvir o texto em voz alta.</p></div>
+          </li>
+          <li class="passo">
+            <span class="passo__icone"><svg aria-hidden="true" focusable="false"><use href="imagens/icones.svg#olho"/></svg></span>
+            <div><strong>3. Revele a resposta</strong><p>Nas cartas de Verdade ou Mito e de Desafio Científico, a resposta fica escondida até alguém tocar em "Revelar resposta".</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-acessibilidade">
+        <h2 id="titulo-acessibilidade">Acessibilidade</h2>
+        <div class="bloco">
+          <ul>
+            <li>Todo o conteúdo funciona com leitores de tela e com o teclado (tecla Tab).</li>
+            <li>Use os botões <strong>A−</strong> e <strong>A+</strong> no topo para mudar o tamanho do texto.</li>
+            <li>Os botões de ouvir tocam a narração gravada da apresentação, das atividades e das cartas. Nada toca sozinho. Se um áudio não carregar, aparece a opção de ouvir o texto com a voz do celular ou do computador.</li>
+            <li>A tradução em Libras é feita pelo VLibras, ferramenta gratuita do Governo Federal. Toque no botão de Libras, na lateral direita da tela. Para fechar, use o botão <strong>Fechar Libras</strong>. É uma tradução automática e pode ter imprecisões: ela não substitui um intérprete de Libras.</li>
+          </ul>
+          <p data-libras-status class="aviso aviso--info">Carregando o tradutor de Libras…</p>
+        </div>
+      </section>
+
+      <section class="secao creditos" aria-labelledby="titulo-creditos">
+        <h2 id="titulo-creditos">Créditos</h2>
+        <div class="bloco">
+          <dl class="creditos__lista">
+            <div><dt>Autoras</dt><dd data-projeto-campo="autoras">Carla Eugênia e Grazielle Bittencourt</dd></div>
+            <div><dt>Instituição</dt><dd data-projeto-campo="instituicao">Instituto Federal do Piauí — IFPI, Campus Parnaíba</dd></div>
+            <div><dt>Curso</dt><dd data-projeto-campo="curso">Licenciatura em Química</dd></div>
+            <div><dt>Público-alvo</dt><dd data-projeto-campo="publico">Alunos de 10 a 11 anos, do 5º ano do Ensino Fundamental</dd></div>
+          </dl>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <p class="rodape__nome"><strong data-nome-projeto>Caixa Ciências em Ação — Água e seus Estados Físicos</strong></p>
+      <p><span data-projeto-campo="instituicao">Instituto Federal do Piauí — IFPI, Campus Parnaíba</span> · <span data-projeto-campo="curso">Licenciatura em Química</span></p>
+      <p class="rodape__libras">Tradução automática em Libras: <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras">VLibras</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

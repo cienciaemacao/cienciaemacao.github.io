@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada · Caixa Ciências em Ação — Água e seus Estados Físicos</title>
+  <meta name="theme-color" content="#0b3a5b">
+  <meta name="robots" content="noindex">
+  <script>
+    var RAIZ_DO_SITE = "/";
+    (function () {
+      var raiz = RAIZ_DO_SITE || "/";
+      if (!RAIZ_DO_SITE && /\.github\.io$/i.test(location.hostname)) {
+        // Sem configuração: em usuario.github.io/repositorio/ a raiz é /repositorio/.
+        var primeiro = location.pathname.split("/")[1];
+        if (primeiro && !/\.html?$/i.test(primeiro)) raiz = "/" + primeiro + "/";
+      }
+      var base = document.createElement("base");
+      base.href = raiz;
+      document.head.appendChild(base);
+      // Escritos daqui (e não como tags fixas) para o navegador não pedir nada antes de a base existir
+      document.write(
+        "<link rel=\"icon\" href=\"imagens/favicon.svg\" type=\"image/svg+xml\">" +
+        "<link rel=\"preload\" href=\"fontes/atkinson-hyperlegible-latin-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>" +
+        "<link rel=\"preload\" href=\"fontes/atkinson-hyperlegible-latin-700.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>" +
+        "<link rel=\"stylesheet\" href=\"css/estilo.css\">" +
+        "<script src=\"js/preferencias.js\"><\/script>" +
+        "<script src=\"js/comum.js\" defer><\/script>"
+      );
+    })();
+  </script>
+  <noscript>
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #f3f9fd; color: #1c3347; font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; font-size: 1.125rem; line-height: 1.6; }
+      svg, .onda, .erro__icone { display: none; }
+      .pular-link { position: absolute; left: -999rem; }
+      .pular-link:focus { left: 1rem; top: 1rem; background: #0b3a5b; color: #fff; padding: 0.5rem 1rem; }
+      .cabecalho { background: #fff; }
+      .cabecalho__barra, .rodape__conteudo { max-width: 60rem; margin: 0 auto; padding: 0.75rem 1rem; }
+      .marca { color: #0b3a5b; font-weight: 700; text-decoration: none; }
+      .marca__subtitulo { display: block; font-weight: 400; color: #5a3f8c; font-size: 0.9375rem; }
+      main { flex: 1 0 auto; padding: 2rem 1rem 3rem; }
+      .erro { max-width: 34rem; margin: 0 auto; padding: 2rem 1rem; background: #fff; border-radius: 1rem; box-shadow: 0 0.125rem 0.75rem rgba(11, 58, 91, 0.07); text-align: center; }
+      h1 { margin: 0 0 0.75rem; color: #0b3a5b; font-size: 1.875rem; line-height: 1.25; }
+      .erro__texto, .erro__dica { margin: 0 auto 0.5rem; max-width: 26rem; }
+      .erro__dica { margin-bottom: 1.5rem; color: #3d566b; }
+      .erro__acao { display: inline-block; min-height: 3rem; box-sizing: border-box; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: #0a5a94; color: #fff; font-weight: 700; text-decoration: none; }
+      a:focus-visible { outline: 0.25rem solid #0b3a5b; outline-offset: 0.2rem; }
+      .rodape { background: #0b3a5b; color: #d6e8f5; text-align: center; font-size: 0.9375rem; }
+      .rodape p { margin: 0.25rem 0; }
+      .rodape__nome { color: #fff; }
+    </style>
+  </noscript>
+</head>
+<body class="pagina-erro">
+  <a class="pular-link" href="#conteudo" data-ancora-local>Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho__barra">
+      <a class="marca" href="/">
+        <span class="marca__gota"><svg aria-hidden="true" focusable="false"><use data-icone="gota"/></svg></span>
+        <span class="marca__texto">
+          <span class="marca__titulo">Caixa Ciências em Ação</span>
+          <span class="marca__subtitulo">Água e seus Estados Físicos</span>
+        </span>
+      </a>
+      <div class="tamanho-texto" role="group" aria-labelledby="rotulo-tamanho" data-controle-tamanho hidden>
+        <span class="tamanho-texto__rotulo" id="rotulo-tamanho">Tamanho do texto</span>
+        <button type="button" class="botao-tamanho" data-tamanho="menos"><span aria-hidden="true">A−</span><span class="visualmente-oculto">Diminuir texto</span></button>
+        <button type="button" class="botao-tamanho" data-tamanho="padrao"><span aria-hidden="true">A</span><span class="visualmente-oculto">Texto no tamanho padrão</span></button>
+        <button type="button" class="botao-tamanho" data-tamanho="mais"><span aria-hidden="true">A+</span><span class="visualmente-oculto">Aumentar texto</span></button>
+        <p class="visualmente-oculto" aria-live="polite" data-tamanho-anuncio></p>
+      </div>
+    </div>
+    <div class="onda" aria-hidden="true"></div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="container">
+      <section class="erro" aria-labelledby="titulo-erro">
+        <span class="erro__icone"><svg aria-hidden="true" focusable="false"><use data-icone="gota"/></svg></span>
+        <h1 id="titulo-erro">Página não encontrada</h1>
+        <p class="erro__texto">Não encontramos esta página. Confira se o endereço está completo.</p>
+        <p class="erro__dica">Se você escaneou o QR Code de uma carta, tente escanear de novo.</p>
+        <a class="botao botao--principal erro__acao" id="inicio" href="/">
+          <svg aria-hidden="true" focusable="false"><use data-icone="seta-voltar"/></svg>
+          <span>Voltar para o início</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <p class="rodape__nome"><strong data-nome-projeto>Caixa Ciências em Ação — Água e seus Estados Físicos</strong></p>
+      <p>Instituto Federal do Piauí — IFPI, Campus Parnaíba · Licenciatura em Química</p>
+    </div>
+  </footer>
+  <script>
+    // Ícones só com JavaScript, já com a base na raiz: sem JavaScript eles ficam escondidos e não são pedidos
+    // (o caminho relativo falharia em pastas fundas)
+    document.querySelectorAll("use[data-icone]").forEach(function (u) {
+      u.setAttribute("href", "imagens/icones.svg#" + u.getAttribute("data-icone"));
+    });
+    // Com a base apontando para a raiz, "#conteudo" levaria ao início: o atalho fica nesta página
+    document.querySelectorAll("[data-ancora-local]").forEach(function (a) {
+      a.href = location.href.split("#")[0] + a.getAttribute("href");
+    });
+  </script>
+</body>
+</html>

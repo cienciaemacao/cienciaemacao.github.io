@@ -1,0 +1,208 @@
+{
+  "projeto": {
+    "nome": "Caixa Ciências em Ação — Água e seus Estados Físicos",
+    "titulo": "Caixa Ciências em Ação",
+    "subtitulo": "Água e seus Estados Físicos",
+    "descricao": "Recurso didático físico e digital destinado ao ensino de Ciências, com atividades sobre os estados físicos da água e suas transformações.",
+    "audioApresentacao": "audios/apresentacao.mp3",
+    "autoras": ["Carla Eugênia", "Grazielle Bittencourt"],
+    "instituicao": "Instituto Federal do Piauí — IFPI, Campus Parnaíba",
+    "curso": "Licenciatura em Química",
+    "publico": "Alunos de 10 a 11 anos, do 5º ano do Ensino Fundamental"
+  },
+  "jogos": [
+    {
+      "id": "memoria",
+      "nome": "Jogo da Memória",
+      "sigla": "MEM",
+      "icone": "memoria",
+      "totalCartas": 12,
+      "objetivo": "Relacionar os estados físicos da água e suas transformações aos respectivos exemplos e definições.",
+      "comoJogar": [
+        "Coloque as cartas sobre uma mesa, com as informações viradas para baixo.",
+        "Cada jogador escolhe duas cartas.",
+        "O jogador deve encontrar a imagem e a definição correspondentes.",
+        "Quando encontrar um par correto, fica com as cartas.",
+        "O jogo continua até todos os pares serem encontrados."
+      ],
+      "audioInstrucoes": "audios/instrucoes-memoria.mp3"
+    },
+    {
+      "id": "verdade-ou-mito",
+      "nome": "Verdade ou Mito",
+      "sigla": "VOM",
+      "icone": "verdade-ou-mito",
+      "totalCartas": 8,
+      "objetivo": "Identificar informações verdadeiras e falsas sobre a água.",
+      "comoJogar": [
+        "Organize a turma em duplas.",
+        "Cada dupla recebe uma plaquinha VERDADE e outra MITO.",
+        "A professora apresenta uma afirmação por vez.",
+        "As duplas conversam e escolhem uma resposta.",
+        "Cada dupla levanta sua plaquinha.",
+        "A professora apresenta a resposta correta e a explicação."
+      ],
+      "audioInstrucoes": "audios/instrucoes-verdade-ou-mito.mp3"
+    },
+    {
+      "id": "desafio",
+      "nome": "Desafio Científico",
+      "sigla": "DES",
+      "icone": "desafio",
+      "totalCartas": 6,
+      "objetivo": "Relacionar os conhecimentos científicos com situações do cotidiano.",
+      "comoJogar": [
+        "A professora escolhe uma carta.",
+        "Apresenta a situação-problema.",
+        "Os alunos observam e pensam sobre o desafio.",
+        "Os alunos apresentam suas respostas individualmente ou em grupos.",
+        "A professora apresenta a resposta esperada e explica o fenômeno científico."
+      ],
+      "audioInstrucoes": "audios/instrucoes-desafio.mp3"
+    }
+  ],
+  "cartas": [
+    { "id": "mem-01", "jogo": "memoria", "titulo": "Gelo", "texto": ["Estado sólido"], "audio": "audios/mem-01.mp3", "imagem": "imagens/cartas/mem-01.webp", "imagemAlt": "Cubo de gelo." },
+    { "id": "mem-02", "jogo": "memoria", "titulo": "Água líquida", "texto": ["Estado líquido"], "audio": "audios/mem-02.mp3", "imagem": "imagens/cartas/mem-02.webp", "imagemAlt": "Copo transparente com água." },
+    { "id": "mem-03", "jogo": "memoria", "titulo": "Vapor de água", "texto": ["Estado gasoso"], "audio": "audios/mem-03.mp3", "imagem": "imagens/cartas/mem-03.webp", "imagemAlt": "Panela com água quente. Setas onduladas acima da água representam o vapor de água, que é invisível." },
+    { "id": "mem-04", "jogo": "memoria", "titulo": "Fusão", "texto": ["Gelo derretendo"], "audio": "audios/mem-04.mp3", "imagem": "imagens/cartas/mem-04.webp", "imagemAlt": "Picolé derretendo, formando uma poça em volta." },
+    { "id": "mem-05", "jogo": "memoria", "titulo": "Solidificação", "texto": ["Água congelando"], "audio": "audios/mem-05.mp3", "imagem": "imagens/cartas/mem-05.webp", "imagemAlt": "Forma de gelo com água, dentro do congelador. A água está começando a congelar." },
+    { "id": "mem-06", "jogo": "memoria", "titulo": "Vaporização", "texto": ["Água evaporando"], "audio": "audios/mem-06.mp3", "imagem": "imagens/cartas/mem-06.webp", "imagemAlt": "Poça de água no chão, em um dia de sol, com setas onduladas subindo." },
+    { "id": "mem-07", "jogo": "memoria", "titulo": "Definição", "texto": ["A solidificação acontece quando a água passa do estado líquido para o sólido. Isso acontece quando colocamos água no congelador."], "audio": "audios/mem-07.mp3", "imagem": null, "imagemAlt": "" },
+    { "id": "mem-08", "jogo": "memoria", "titulo": "Definição", "texto": ["O vapor de água está no estado gasoso. Ele não pode ser visto a olho nu."], "audio": "audios/mem-08.mp3", "imagem": null, "imagemAlt": "" },
+    { "id": "mem-09", "jogo": "memoria", "titulo": "Definição", "texto": ["O gelo é água no estado sólido. Nesse estado, a água tem forma própria."], "audio": "audios/mem-09.mp3", "imagem": null, "imagemAlt": "" },
+    { "id": "mem-10", "jogo": "memoria", "titulo": "Definição", "texto": ["A vaporização acontece quando a água passa do estado líquido para o gasoso. Ela pode ocorrer por evaporação, como quando uma poça de água seca, ou por ebulição, como quando a água ferve."], "audio": "audios/mem-10.mp3", "imagem": null, "imagemAlt": "" },
+    { "id": "mem-11", "jogo": "memoria", "titulo": "Definição", "texto": ["A água que bebemos está no estado líquido. Ela toma a forma do recipiente onde está."], "audio": "audios/mem-11.mp3", "imagem": null, "imagemAlt": "" },
+    { "id": "mem-12", "jogo": "memoria", "titulo": "Definição", "texto": ["A fusão acontece quando a água passa do estado sólido para o líquido. Um exemplo é o gelo derretendo."], "audio": "audios/mem-12.mp3", "imagem": null, "imagemAlt": "" },
+
+    {
+      "id": "vom-01", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
+      "titulo": "O vapor de água invisível que sai da panela quente está no estado gasoso.",
+      "texto": [],
+      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "O vapor de água é água no estado gasoso. Ele não pode ser visto a olho nu. A parte branca que podemos observar acima de uma panela quente é formada principalmente por pequenas gotículas de água líquida." }] },
+      "audio": "audios/vom-01.mp3", "audioResposta": "audios/vom-01-resposta.mp3", "imagem": null, "imagemAlt": "", "imagemResposta": "imagens/cartas/vom-01-resposta.webp", "imagemRespostaAlt": "Panela com água fervendo sobre o fogão aceso, com bolhas na superfície. Logo acima da água, modelos ampliados de moléculas de água, cada uma com um átomo de oxigênio e dois de hidrogênio, representam o vapor de água, que é invisível. Mais acima aparece a névoa branca. Um detalhe ampliado mostra que ela é formada por pequenas gotículas de água líquida."
+    },
+    {
+      "id": "vom-02", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
+      "titulo": "A roupa seca porque a água desaparece.",
+      "texto": [],
+      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "A água passa para o estado gasoso e se mistura com o ar. Esse processo é chamado de evaporação." }] },
+      "audio": "audios/vom-02.mp3", "audioResposta": "audios/vom-02-resposta.mp3", "imagem": null, "imagemAlt": ""
+    },
+    {
+      "id": "vom-03", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
+      "titulo": "As gotinhas que aparecem do lado de fora de um copo gelado vêm do ar.",
+      "texto": [],
+      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "O vapor de água presente no ar esfria ao tocar o copo gelado. Ele se transforma em pequenas gotinhas de água." }] },
+      "audio": "audios/vom-03.mp3", "audioResposta": "audios/vom-03-resposta.mp3", "imagem": "imagens/cartas/vom-03.webp", "imagemAlt": "Copo com água e gelo, com gotinhas de água do lado de fora."
+    },
+    {
+      "id": "vom-04", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
+      "titulo": "A água só passa para o estado gasoso quando ferve.",
+      "texto": [],
+      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "A água também pode evaporar sem ferver. Isso acontece quando a roupa seca no varal." }] },
+      "audio": "audios/vom-04.mp3", "audioResposta": "audios/vom-04-resposta.mp3", "imagem": null, "imagemAlt": ""
+    },
+    {
+      "id": "vom-05", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
+      "titulo": "Quando o sorvete derrete, acontece a fusão.",
+      "texto": [],
+      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "A fusão acontece quando um material passa do estado sólido para o líquido. O calor ajuda nesse processo." }] },
+      "audio": "audios/vom-05.mp3", "audioResposta": "audios/vom-05-resposta.mp3", "imagem": null, "imagemAlt": ""
+    },
+    {
+      "id": "vom-06", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
+      "titulo": "O gelo é feito de uma água diferente da água líquida.",
+      "texto": [],
+      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "O gelo e a água líquida são a mesma substância. A diferença está no estado físico." }] },
+      "audio": "audios/vom-06.mp3", "audioResposta": "audios/vom-06-resposta.mp3", "imagem": null, "imagemAlt": "", "imagemResposta": "imagens/cartas/vom-06-resposta.webp", "imagemRespostaAlt": "Cubo de gelo derretendo ao lado de um copo com água. Duas setas ligam o gelo ao copo, nos dois sentidos: os dois são água, em estados físicos diferentes."
+    },
+    {
+      "id": "vom-07", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
+      "titulo": "Quando colocamos água no congelador, ela vira gelo. Isso é solidificação.",
+      "texto": [],
+      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "A água perde calor e passa do estado líquido para o sólido. Esse processo é chamado de solidificação." }] },
+      "audio": "audios/vom-07.mp3", "audioResposta": "audios/vom-07-resposta.mp3", "imagem": null, "imagemAlt": ""
+    },
+    {
+      "id": "vom-08", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
+      "titulo": "As nuvens são feitas de fumaça de aviões.",
+      "texto": [],
+      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "As nuvens são formadas por pequenas gotinhas de água e cristais de gelo. Elas fazem parte do ciclo da água." }] },
+      "audio": "audios/vom-08.mp3", "audioResposta": "audios/vom-08-resposta.mp3", "imagem": null, "imagemAlt": "", "imagemResposta": "imagens/cartas/vom-08-resposta.webp", "imagemRespostaAlt": "Nuvem no céu. Um detalhe ampliado mostra que ela é formada por pequenas gotinhas de água e cristais de gelo."
+    },
+
+    {
+      "id": "des-01", "jogo": "desafio", "titulo": "O gelo derretendo",
+      "texto": [
+        { "rotulo": "Situação", "texto": "Um cubo de gelo foi colocado em um prato. Depois de alguns minutos, o gelo começou a virar água." },
+        { "rotulo": "Pergunta", "texto": "Qual mudança aconteceu com o gelo?" }
+      ],
+      "resposta": { "itens": [
+        { "rotulo": "Resposta", "texto": "Fusão." },
+        { "rotulo": "Explicação", "texto": "O gelo recebeu calor e passou do estado sólido para o líquido." }
+      ] },
+      "audio": "audios/des-01.mp3", "audioResposta": "audios/des-01-resposta.mp3", "imagem": "imagens/cartas/des-01.webp", "imagemAlt": "Prato com um cubo de gelo e uma pequena poça de água em volta."
+    },
+    {
+      "id": "des-02", "jogo": "desafio", "titulo": "A roupa no varal",
+      "texto": [
+        { "rotulo": "Situação", "texto": "Depois de lavar as roupas, uma pessoa colocou tudo no varal. Algumas horas depois, as roupas estavam secas." },
+        { "rotulo": "Pergunta", "texto": "Para onde foi a água que estava nas roupas?" }
+      ],
+      "resposta": { "itens": [
+        { "rotulo": "Resposta", "texto": "A água evaporou." },
+        { "rotulo": "Explicação", "texto": "A água passou do estado líquido para o gasoso e se misturou com o ar." }
+      ] },
+      "audio": "audios/des-02.mp3", "audioResposta": "audios/des-02-resposta.mp3", "imagem": "imagens/cartas/des-02.webp", "imagemAlt": "Roupas penduradas no varal, em um dia de sol."
+    },
+    {
+      "id": "des-03", "jogo": "desafio", "titulo": "O espelho embaçado",
+      "texto": [
+        { "rotulo": "Situação", "texto": "Depois de um banho quente, uma pessoa percebeu que o espelho do banheiro ficou cheio de pequenas gotinhas." },
+        { "rotulo": "Pergunta", "texto": "Por que isso aconteceu?" }
+      ],
+      "resposta": { "itens": [
+        { "rotulo": "Resposta", "texto": "Condensação." },
+        { "rotulo": "Explicação", "texto": "O vapor de água encontrou a superfície mais fria do espelho. Ele esfriou e se transformou em pequenas gotinhas." }
+      ] },
+      "audio": "audios/des-03.mp3", "audioResposta": "audios/des-03-resposta.mp3", "imagem": "imagens/cartas/des-03.webp", "imagemAlt": "Espelho de banheiro embaçado, coberto de pequenas gotinhas."
+    },
+    {
+      "id": "des-04", "jogo": "desafio", "titulo": "A forma de gelo",
+      "texto": [
+        { "rotulo": "Situação", "texto": "Pedro colocou água em uma forma e guardou no congelador. Depois de algumas horas, a água virou gelo." },
+        { "rotulo": "Pergunta", "texto": "Qual transformação aconteceu?" }
+      ],
+      "resposta": { "itens": [
+        { "rotulo": "Resposta", "texto": "Solidificação." },
+        { "rotulo": "Explicação", "texto": "A água perdeu calor e passou do estado líquido para o sólido." }
+      ] },
+      "audio": "audios/des-04.mp3", "audioResposta": "audios/des-04-resposta.mp3", "imagem": null, "imagemAlt": ""
+    },
+    {
+      "id": "des-05", "jogo": "desafio", "titulo": "A água fervendo",
+      "texto": [
+        { "rotulo": "Situação", "texto": "Uma pessoa colocou água em uma panela e levou ao fogo. Depois de um tempo, a água começou a ferver." },
+        { "rotulo": "Pergunta", "texto": "O que acontece com a água durante a fervura?" }
+      ],
+      "resposta": { "itens": [
+        { "rotulo": "Resposta", "texto": "Vaporização." },
+        { "rotulo": "Explicação", "texto": "Quando a água ferve, acontece a ebulição, que é uma forma de vaporização. A água passa do estado líquido para o gasoso. O vapor de água é invisível. A parte branca que vemos acima da panela é formada principalmente por pequenas gotículas de água líquida." }
+      ] },
+      "audio": "audios/des-05.mp3", "audioResposta": "audios/des-05-resposta.mp3", "imagem": "imagens/cartas/des-05.webp", "imagemAlt": "Panela com água fervendo sobre o fogão aceso, com bolhas e uma parte branca subindo."
+    },
+    {
+      "id": "des-06", "jogo": "desafio", "titulo": "A formação da chuva",
+      "texto": [
+        { "rotulo": "Situação", "texto": "Em um dia nublado, pequenas gotas de água começaram a cair das nuvens." },
+        { "rotulo": "Pergunta", "texto": "Como a água chega até as nuvens e depois volta em forma de chuva?" }
+      ],
+      "resposta": { "itens": [
+        { "rotulo": "Resposta", "texto": "Isso acontece durante o ciclo da água." },
+        { "rotulo": "Explicação", "texto": "A água evapora, sobe para a atmosfera e esfria. O vapor forma pequenas gotinhas, que podem se juntar e cair como chuva." }
+      ] },
+      "audio": "audios/des-06.mp3", "audioResposta": "audios/des-06-resposta.mp3", "imagem": "imagens/cartas/des-06.webp", "imagemAlt": "Nuvens escuras no céu e chuva forte caindo sobre um quintal.", "imagemResposta": "imagens/cartas/des-06-resposta.webp", "imagemRespostaAlt": "Esquema do ciclo da água. O sol aquece o rio e setas mostram a água evaporando e subindo até as nuvens. Das nuvens cai a chuva, a água entra no solo e volta para o rio."
+    }
+  ]
+}

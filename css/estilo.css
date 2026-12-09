@@ -1,0 +1,1120 @@
+/* =========================================================
+   Caixa Ciências em Ação · estilos
+   Mobile-first. Todas as medidas de texto e espaçamento em rem,
+   para acompanhar o controle "Tamanho do texto" e o zoom do navegador.
+
+   Sistema visual (refinamento de UI/UX, 08/12/2026)
+   - Espaçamento: escala única --esp-1 a --esp-7 (4, 8, 12, 16, 24, 32 e 48 px).
+   - Tipografia: --fs-pequeno, --fs-controle, --fs-corpo, --fs-destaque, --fs-h3, --fs-h2,
+     --fs-h1 e --fs-capa. Negrito só em títulos, rótulos de botão e destaques.
+   - Raios: --raio (cartões), --raio-controle (botões, campos e painéis) e --raio-pilula.
+   - Botões: três variantes (.botao--principal, .botao secundário e .botao--discreto),
+     em duas alturas (--alvo 48 px e --alvo-grande 56 px).
+   - Cores por papel: azul-escuro para ações, cor da atividade para identificação,
+     lilás só para a resposta e neutros para os painéis secundários.
+   ========================================================= */
+
+/* Atkinson Hyperlegible: fonte criada para leitura por pessoas com baixa visão (licença SIL OFL 1.1) */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fontes/atkinson-hyperlegible-latin-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fontes/atkinson-hyperlegible-latin-700.woff2") format("woff2");
+}
+
+:root {
+  /* Paleta (contraste conferido para texto sobre branco e sobre os fundos claros) */
+  --azul-900: #0b3a5b;   /* títulos e texto forte */
+  --azul-700: #0a5a94;   /* ações: botões e links */
+  --azul-800: #084a7a;   /* ação em foco/pressionada */
+  --azul-200: #bfe0f5;
+  --azul-100: #e3f2fc;
+  --azul-50:  #f3f9fd;
+  --texto:    #1c3347;
+  --texto-suave: #3d566b;
+  --branco:   #ffffff;
+  /* Lilás (identidade oficial: azul-claro, azul, lilás e branco) */
+  --lilas-900: #4a3375;
+  --lilas-800: #5a3f8c;
+  --lilas-700: #6b4fa0;
+  --lilas-200: #d9ccf0;
+  --lilas-100: #f0eafb;
+  --lilas-50:  #f8f5fd;
+
+  /* Neutros (painéis secundários, linhas e controles) */
+  --linha: #dbe7f0;          /* separadores */
+  --borda-controle: #9db8cc; /* contorno dos botões secundários */
+  --trilho: #6f8fa8;         /* trilho da barra de progresso (contraste 3:1 sobre branco) */
+  --desativado-fundo: #eef3f7;
+  --desativado-texto: #5f7488;
+
+  /* Cores das atividades: tom escuro (texto/ícone) + tom claro (fundo) */
+  --memoria-escuro: #0a5a94;
+  --memoria-claro:  #e3f2fc;
+  --vom-escuro:     #6b4fa0;
+  --vom-claro:      #f0eafb;
+  --desafio-escuro: #0b6a8a;
+  --desafio-claro:  #dff4fb;
+
+  --erro-escuro:  #9b1c1c;
+  --erro-claro:   #fde8e8;
+
+  /* Espaçamento */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  /* Recuo lateral dos cartões (cresce no tablet e no computador) */
+  --recuo: var(--esp-4);
+
+  /* Tipografia */
+  --fs-pequeno:  0.9375rem; /* 15 px: legendas, identificação, tempos */
+  --fs-controle: 1.0625rem; /* 17 px: rótulos de botão */
+  --fs-corpo:    1.125rem;  /* 18 px */
+  --fs-destaque: 1.25rem;   /* 20 px: texto da carta, objetivo */
+  --fs-h3:       1.25rem;
+  --fs-h2:       1.375rem;
+  --fs-h1:       1.875rem;
+  --fs-capa:     2.25rem;
+
+  /* Raios, alvos e sombra */
+  --raio: 1rem;
+  --raio-controle: 0.75rem;
+  --raio-pilula: 999px;
+  --alvo: 3rem;          /* 48 px */
+  --alvo-grande: 3.5rem; /* 56 px */
+  --sombra: 0 0.125rem 0.75rem rgba(11, 58, 91, 0.07);
+
+  --largura-max: 60rem;
+  --largura-leitura: 48rem; /* coluna da carta e da atividade */
+  --fonte: "Atkinson Hyperlegible", Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: var(--fs-corpo);
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--azul-50);
+  overflow-wrap: break-word;
+}
+
+img, svg { display: block; max-width: 100%; }
+svg.icone { width: 1.5em; height: 1.5em; flex-shrink: 0; }
+
+h1, h2, h3, h4 {
+  hyphens: auto;
+  color: var(--azul-900);
+  line-height: 1.25;
+  margin: 0 0 var(--esp-3);
+  font-weight: 700;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3, h4 { font-size: var(--fs-h3); }
+p { margin: 0 0 var(--esp-4); text-wrap: pretty; }
+
+a { color: var(--azul-700); text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+a:hover { color: var(--azul-900); text-decoration-thickness: 0.14em; }
+
+/* Foco sempre visível e forte (anel escuro com halo branco) */
+:focus-visible {
+  outline: 0.25rem solid var(--azul-900);
+  outline-offset: 0.2rem;
+  box-shadow: 0 0 0 0.5rem var(--branco);
+  border-radius: 0.4rem;
+}
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.pular-link {
+  position: absolute;
+  left: 1rem; top: -10rem;
+  z-index: 100;
+  background: var(--azul-900);
+  color: var(--branco);
+  padding: var(--esp-3) var(--esp-5);
+  border-radius: var(--raio-controle);
+  font-weight: 700;
+  text-decoration: none;
+}
+.pular-link:focus { top: 1rem; color: var(--branco); }
+
+/* Só o espaçamento horizontal: o vertical fica com cada componente (CAB-01) */
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: min(1rem, 4vw);
+}
+/* Coluna de leitura da carta e da atividade */
+.container--leitura { max-width: calc(var(--largura-leitura) + 2 * min(1rem, 4vw)); }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  background: var(--branco);
+  position: relative;
+}
+.cabecalho__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding-block: var(--esp-3);
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-3);
+  color: var(--azul-900);
+  font-weight: 700;
+  text-decoration: none;
+  min-height: var(--alvo);
+  /* Divide a linha com o controle de tamanho; só desce para a linha de baixo com texto grande */
+  flex: 1 1 0;
+  min-width: min(10rem, 100%);
+}
+.marca:hover { color: var(--azul-700); }
+.marca__texto { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.marca__titulo { font-size: 1.125rem; }
+.marca__subtitulo { font-size: var(--fs-pequeno); font-weight: 400; color: var(--lilas-800); }
+.marca__gota {
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 50%;
+  background: var(--azul-100);
+  color: var(--azul-700);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.marca__gota svg { width: 1.5rem; height: 1.5rem; }
+
+/* Onda decorativa abaixo do cabeçalho */
+.onda {
+  height: 1.5rem;
+  background-color: var(--branco);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q 15 0 30 12 T 60 12 T 90 12 T 120 12 V24 H0z' fill='%23f3f9fd'/%3E%3C/svg%3E");
+  background-size: 7.5rem 100%;
+  background-repeat: repeat-x;
+  animation: onda 14s linear infinite;
+}
+@keyframes onda { to { background-position: 7.5rem 0; } }
+
+/* ---------- Controle de tamanho do texto ---------- */
+.tamanho-texto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+}
+.tamanho-texto__rotulo {
+  font-size: var(--fs-pequeno);
+  font-weight: 700;
+  color: var(--texto-suave);
+  margin-right: var(--esp-1);
+}
+.botao-tamanho {
+  min-width: var(--alvo); min-height: var(--alvo);
+  border: 0.125rem solid var(--borda-controle);
+  background: var(--branco);
+  color: var(--azul-900);
+  border-radius: var(--raio-controle);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--fs-controle);
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 var(--esp-2);
+}
+.botao-tamanho:hover { background: var(--azul-50); border-color: var(--azul-700); }
+/* No limite (ou já no padrão), o botão fica neutro, sem parecer quebrado (CAB-03) */
+.botao-tamanho[disabled] {
+  cursor: default;
+  background: var(--desativado-fundo);
+  border-color: var(--desativado-fundo);
+  color: var(--desativado-texto);
+}
+
+/* ---------- Conteúdo principal ---------- */
+main { display: block; padding: var(--esp-5) 0 var(--esp-7); }
+main:focus { outline: none; }
+
+/* Seção da página inicial: título alinhado à margem do conteúdo, caixas abaixo (INI-02) */
+.secao { margin-top: var(--esp-7); }
+.secao > h2 { margin-bottom: var(--esp-2); }
+.secao__introducao { color: var(--texto-suave); margin-bottom: var(--esp-4); }
+
+.bloco {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--esp-5) var(--recuo);
+}
+.bloco > :last-child { margin-bottom: 0; }
+.bloco ul { margin: 0 0 var(--esp-4); padding-left: var(--esp-5); }
+.bloco li { margin-bottom: var(--esp-2); }
+
+/* Abertura da página inicial: composição centralizada, parágrafos curtos */
+.abertura {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--esp-6) var(--recuo);
+  text-align: center;
+}
+.abertura h1 { font-size: var(--fs-capa); margin-bottom: var(--esp-1); }
+.abertura__subtitulo { font-size: var(--fs-destaque); font-weight: 700; color: var(--lilas-800); margin-bottom: var(--esp-4); }
+.abertura__descricao { max-width: 34rem; margin: 0 auto var(--esp-5); }
+
+/* Ouvir a apresentação: variante compacta, só da página inicial (.player--inicio).
+   O texto de apresentação é o protagonista: botão de tamanho comum, barra e tempo logo abaixo,
+   e os controles de apoio (voltar, recomeçar, avançar, velocidade) guardados em "Mais opções".
+   Tudo aqui é escopado em .player--inicio: os reprodutores das atividades, cartas e respostas não mudam. */
+.abertura__ouvir { max-width: 24rem; margin-inline: auto; text-align: left; }
+.player.player--inicio { gap: var(--esp-1); }
+.player.player--inicio .botao--principal {
+  justify-self: center;
+  width: auto;
+  min-width: 0;
+  min-height: var(--alvo);
+  margin-bottom: 0;
+  padding: var(--esp-2) var(--esp-5);
+}
+.player.player--inicio .botao--principal svg { width: 1.25rem; height: 1.25rem; }
+.player.player--inicio .player__progresso { column-gap: var(--esp-2); }
+.player.player--inicio .player__progresso .player__barra { flex: 1 1 6rem; }
+.player.player--inicio .player__tempo { font-size: 0.875rem; }
+/* "Mais opções": botão redondo e leve, com área de toque de 44 px */
+.player__mais {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--azul-700);
+  cursor: pointer;
+}
+.player__mais:hover { background: var(--azul-50); color: var(--azul-900); }
+.player__mais[aria-expanded="true"] { background: var(--azul-100); color: var(--azul-900); }
+.player__mais svg { width: 1.375rem; height: 1.375rem; }
+/* Painel aberto: os controles de apoio centralizados, logo abaixo da barra */
+.player.player--inicio .player__linha { justify-content: center; }
+.player.player--inicio .player__controles { margin-inline-start: 0; justify-content: center; }
+
+/* Passos "como usar" */
+.passos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-3);
+}
+.passo {
+  display: flex;
+  gap: var(--esp-4);
+  align-items: flex-start;
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--esp-4) var(--recuo);
+}
+.passo__icone {
+  width: 2.75rem; height: 2.75rem;
+  border-radius: 50%;
+  background: var(--azul-100);
+  color: var(--azul-700);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.passo__icone svg { width: 1.5rem; height: 1.5rem; }
+.passo > div { flex: 1 1 auto; min-width: 0; }
+.passo strong { display: block; color: var(--azul-900); margin-bottom: var(--esp-1); }
+.passo p { margin: 0; color: var(--texto-suave); }
+
+/* ---------- Cartões das atividades (página inicial) ---------- */
+.jogos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+}
+/* Faixa da atividade desenhada por dentro, com espessura igual de ponta a ponta (G-04) */
+.jogo {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: inset 0 0.375rem 0 var(--cor-jogo-escuro), var(--sombra);
+  padding: var(--esp-5) var(--recuo);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+.jogo__cabeca {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--esp-4);
+}
+.jogo__icone {
+  width: 3.5rem; height: 3.5rem;
+  border-radius: var(--raio-controle);
+  background: var(--cor-jogo-claro);
+  color: var(--cor-jogo-escuro);
+  display: grid; place-items: center;
+}
+.jogo__icone svg { width: 2rem; height: 2rem; }
+.jogo h3 { margin: 0; font-size: var(--fs-h3); }
+.jogo__subtitulo { margin: 0; font-size: var(--fs-pequeno); color: var(--texto-suave); }
+.jogo__descricao { margin: 0; color: var(--texto-suave); }
+.jogo__abrir { margin-top: auto; width: 100%; justify-content: space-between; text-align: left; }
+
+/* ---------- Avisos ---------- */
+.aviso {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  border-radius: var(--raio-controle);
+  padding: var(--esp-3) var(--esp-4);
+  margin: 0 0 var(--esp-4);
+}
+.aviso > p, .aviso > div { flex: 1 1 auto; min-width: 0; margin: 0; }
+.aviso svg { width: 1.5rem; height: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+.aviso p:last-child { margin-bottom: 0; }
+.aviso--info { background: var(--azul-100); color: var(--azul-900); }
+.aviso--erro { background: var(--erro-claro); color: var(--erro-escuro); font-weight: 700; }
+/* Tradutor de Libras pronto: informação discreta, sem caixa (a falha continua em destaque) */
+.aviso[data-libras-status][data-estado="disponivel"] {
+  background: none;
+  padding: 0;
+  color: var(--texto-suave);
+  font-size: var(--fs-pequeno);
+}
+
+/* ---------- Página da carta e da atividade ---------- */
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alvo);
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: var(--esp-3);
+}
+.voltar svg { width: 1.25rem; height: 1.25rem; }
+
+/* Cartão da carta. Sem overflow: hidden, para nunca esconder conteúdo ampliado (A11Y-01) */
+.carta {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: inset 0 0.375rem 0 var(--cor-jogo-escuro), var(--sombra);
+}
+.carta__topo { padding: var(--esp-5) var(--recuo) var(--esp-4); }
+
+/* Identificação: uma linha discreta ("Jogo da Memória · Carta MEM-01"), sem pílulas (CAR-04) */
+.carta__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--esp-2);
+  row-gap: var(--esp-1);
+  margin: 0 0 var(--esp-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-pequeno);
+}
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-weight: 700;
+  color: var(--cor-jogo-escuro);
+}
+.etiqueta svg { width: 1.25rem; height: 1.25rem; }
+.etiqueta--id {
+  font-weight: 400;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+.etiqueta--id::before { content: "·"; margin-right: var(--esp-2); color: var(--texto-suave); }
+
+.carta__rotulo {
+  margin: 0 0 var(--esp-1);
+  font-weight: 700;
+  font-size: var(--fs-pequeno);
+  letter-spacing: 0.02em;
+  color: var(--cor-jogo-escuro);
+}
+.carta__topo h1 { margin-bottom: 0; }
+.carta__titulo--longo { font-size: 1.5rem; line-height: 1.35; }
+.rotulo-item { color: var(--cor-jogo-escuro); }
+
+/* Ilustração: sem altura máxima, logo sem faixas laterais, sem corte e sem distorção (CAR-02).
+   No celular, respeita a mesma faixa livre do VLibras que o texto (CAR-03). */
+.carta__figura,
+.resposta__figura {
+  margin: 0 var(--recuo) var(--esp-2);
+  max-width: 40rem;
+}
+.carta__figura img,
+.resposta__figura img {
+  width: 100%;
+  height: auto; /* proporção própria da imagem; largura e altura no HTML evitam salto na carga */
+  border-radius: var(--raio-controle);
+  box-shadow: 0 0 0 1px var(--linha);
+}
+
+.carta__secao { padding: var(--esp-5) var(--recuo); }
+.carta__secao + .carta__secao { border-top: 1px solid var(--linha); }
+.carta__secao h2 { font-size: var(--fs-h2); }
+/* O texto da carta continua o topo, sem separador */
+.carta__texto-secao { padding-top: var(--esp-3); }
+.carta__figura + .carta__texto-secao { padding-top: var(--esp-4); }
+.carta__texto p { font-size: var(--fs-destaque); }
+.carta__texto p:last-child { margin-bottom: 0; }
+.carta__topo + .carta__secao:not(.carta__texto-secao),
+.carta__figura + .carta__secao:not(.carta__texto-secao) { border-top: 1px solid var(--linha); }
+
+/* ---------- Botões ---------- */
+/* Secundário (padrão): fundo branco, contorno neutro, texto azul-escuro */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: var(--alvo);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--esp-2) var(--esp-4);
+  border-radius: var(--raio-controle);
+  border: 0.125rem solid var(--borda-controle);
+  background: var(--branco);
+  color: var(--azul-900);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--fs-controle);
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+.botao:hover { background: var(--azul-50); border-color: var(--azul-700); color: var(--azul-900); }
+.botao svg { width: 1.375rem; height: 1.375rem; flex-shrink: 0; }
+
+/* Principal: uma ação por bloco (ouvir) */
+.botao--principal {
+  min-height: var(--alvo-grande);
+  background: var(--azul-700);
+  border-color: var(--azul-700);
+  color: var(--branco);
+  padding-inline: var(--esp-5);
+}
+.botao--principal:hover { background: var(--azul-800); border-color: var(--azul-800); color: var(--branco); }
+.botao--principal svg { width: 1.5rem; height: 1.5rem; }
+
+/* Discreto: sem contorno, para ações de apoio */
+.botao--discreto { border-color: transparent; background: transparent; color: var(--azul-700); }
+.botao--discreto:hover { background: var(--azul-50); border-color: transparent; color: var(--azul-900); }
+
+/* Desativado: aparência própria, não só transparência (G-06) */
+.botao[disabled],
+.botao[disabled]:hover,
+.botao[aria-disabled="true"],
+.botao[aria-disabled="true"]:hover {
+  cursor: not-allowed;
+  background: var(--desativado-fundo);
+  border-color: var(--desativado-fundo);
+  color: var(--desativado-texto);
+}
+
+/* ---------- Reprodutor de áudio ----------
+   Hierarquia: um botão principal (Ouvir, Pausar, Continuar), a barra logo abaixo com o tempo discreto,
+   e uma linha de apoio leve (voltar, recomeçar, avançar e velocidade), sem contornos nem caixas. */
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-2);
+  container-type: inline-size; /* a linha de apoio se ajusta à largura do próprio reprodutor */
+}
+/* Raio de meia altura: pílula numa linha, cantos arredondados se o texto quebrar (texto ampliado) */
+.player .botao--principal {
+  width: 100%;
+  border-radius: 1.75rem;
+  padding-inline: var(--esp-4);
+  margin-bottom: var(--esp-1);
+}
+.player .botao--principal { flex-wrap: wrap; }
+.player .botao--principal [data-texto] { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+
+/* Barra e tempo na mesma linha; com texto ampliado, o tempo passa para baixo e a barra mantém a largura */
+.player__progresso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: var(--esp-3);
+}
+.player__progresso .player__barra { flex: 1 1 10rem; }
+.player__tempo {
+  display: flex;
+  gap: var(--esp-1);
+  font-size: var(--fs-pequeno);
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+.player__tempo span + span::before { content: "/ "; }
+
+/* Barra de progresso: trilho fino e visível (3:1), parte já tocada preenchida e área de toque de 44 px (AUD-02) */
+.player__barra {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  --progresso: 0%;
+}
+.player__barra::-webkit-slider-runnable-track {
+  height: 0.3125rem;
+  border-radius: var(--raio-pilula);
+  background: linear-gradient(to right, var(--azul-700) var(--progresso), var(--trilho) var(--progresso));
+}
+.player__barra::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.125rem; height: 1.125rem;
+  margin-top: -0.40625rem;
+  border-radius: 50%;
+  background: var(--azul-700);
+  border: 0.1875rem solid var(--branco);
+  box-shadow: 0 0 0 1px var(--azul-700);
+}
+.player__barra::-moz-range-track { height: 0.3125rem; border-radius: var(--raio-pilula); background: var(--trilho); }
+.player__barra::-moz-range-progress { height: 0.3125rem; border-radius: var(--raio-pilula); background: var(--azul-700); }
+.player__barra::-moz-range-thumb {
+  width: 1.125rem; height: 1.125rem;
+  border-radius: 50%;
+  background: var(--azul-700);
+  border: 0.1875rem solid var(--branco);
+  box-shadow: 0 0 0 1px var(--azul-700);
+}
+.player__barra[disabled] { cursor: not-allowed; opacity: 0.55; }
+
+/* Linha de apoio: botões leves à esquerda, velocidade à direita (no celular, velocidade logo abaixo) */
+.player__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-1) var(--esp-3);
+}
+.player__controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1);
+  margin-inline-start: calc(-1 * var(--esp-2)); /* alinha o ícone do primeiro botão com a barra */
+}
+.player__controles .botao {
+  min-height: 2.75rem;
+  padding: var(--esp-1) var(--esp-2);
+  gap: var(--esp-1);
+  border-color: transparent;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--azul-700);
+  font-size: var(--fs-pequeno);
+}
+.player__controles .botao:hover { background: var(--azul-50); border-color: transparent; color: var(--azul-900); }
+.player__controles .botao svg { width: 1.125rem; height: 1.125rem; }
+/* Desativados (antes de o áudio carregar): só o texto fica apagado, sem caixas cinza */
+.player__controles .botao[disabled],
+.player__controles .botao[disabled]:hover { background: transparent; border-color: transparent; color: var(--desativado-texto); }
+
+/* Reprodutor estreito (celular, página inicial): os três botões de apoio numa linha só,
+   com o ícone acima do texto. Com texto muito ampliado (menos de 13rem de largura), eles empilham. */
+@container (min-width: 13rem) and (max-width: 22rem) {
+  .player__controles {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0;
+    margin-inline-start: 0;
+  }
+  .player__controles .botao { flex-direction: column; gap: 0.125rem; padding: var(--esp-1) var(--esp-1); }
+}
+
+/* Velocidade: seletor nativo (teclado, leitor de tela e iPhone), com aparência de etiqueta leve.
+   Nunca passa da largura disponível (A11Y-01). */
+.velocidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+.velocidade label { font-size: var(--fs-pequeno); color: var(--texto-suave); }
+.velocidade select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: var(--fs-pequeno);
+  font-weight: 700;
+  padding: var(--esp-1) 2.25rem var(--esp-1) var(--esp-3);
+  border-radius: var(--raio-pilula);
+  border: 1px solid var(--trilho); /* contorno com 3:1 sobre branco */
+  /* Aparência própria igual em todos os navegadores (no iPhone o nativo desenha uma caixa cinza);
+     a lista de opções continua a do sistema */
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--branco) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 8%27%3E%3Cpath d=%27M1 1.5l5 5 5-5%27 fill=%27none%27 stroke=%27%230b3a5b%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat right 0.875rem center / 0.75rem 0.5rem;
+  color: var(--azul-900);
+  cursor: pointer;
+}
+.velocidade select:hover { border-color: var(--azul-700); background-color: var(--azul-50); }
+
+/* Mensagem de estado: as de rotina (tocando, pausado, velocidade) são só para leitor de tela;
+   a de falha ao tocar aparece também na tela (player__status--visivel). */
+.player__status { margin: 0; font-size: var(--fs-pequeno); color: var(--texto-suave); }
+.player .player__status:not(.player__status--visivel),
+.player__status:empty {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.player__status--visivel { color: var(--erro-escuro); font-weight: 700; }
+
+/* ---------- Voz do aparelho: só reserva, quando o MP3 falta ou falha ---------- */
+.voz-reserva {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-3);
+}
+.voz-reserva__ajuda { margin: 0; color: var(--texto-suave); }
+.controles-voz {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--esp-2);
+}
+/* Mesma linguagem do reprodutor: ação de ouvir arredondada, "Parar" leve */
+.controles-voz .botao { border-radius: 1.75rem; }
+.controles-voz .botao[data-leitura-parar],
+.controles-voz .botao[data-leitura-parar]:hover { border-color: transparent; background: transparent; color: var(--azul-700); }
+.controles-voz .botao[data-leitura-parar]:hover:not([disabled]) { background: var(--azul-50); color: var(--azul-900); }
+.controles-voz .botao[data-leitura-parar][disabled] { color: var(--desativado-texto); }
+.voz-reserva__nota { margin: 0; font-size: var(--fs-pequeno); color: var(--texto-suave); }
+.voz-reserva__nota:empty { display: none; }
+/* Lendo: o botão mostra o estado ativo */
+[data-leitura][data-estado="lendo"] .botao--leitura { background: var(--azul-100); border-color: var(--azul-700); }
+
+/* Bloco "ouvir" da carta e da atividade */
+.ouvir { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-4); }
+.ouvir > .aviso { margin: 0; }
+/* Na falta do MP3, aviso e reserva formam um único bloco */
+.ouvir > .aviso + .voz-reserva { margin-top: calc(-1 * var(--esp-2)); }
+
+/* ---------- Resposta (revelar e ocultar) ---------- */
+.resposta { background: var(--lilas-50); }
+.carta__secao.resposta { border-top: 1px solid var(--lilas-200); }
+.resposta h2 { color: var(--lilas-800); margin-bottom: var(--esp-1); }
+.resposta__ajuda { color: var(--texto-suave); margin-bottom: var(--esp-4); }
+.botao--revelar {
+  width: 100%;
+  min-height: var(--alvo-grande);
+  background: var(--lilas-800);
+  border-color: var(--lilas-800);
+  color: var(--branco);
+}
+.botao--revelar:hover { background: var(--lilas-900); border-color: var(--lilas-900); color: var(--branco); }
+.botao--revelar[aria-expanded="true"] { background: var(--branco); border-color: var(--lilas-700); color: var(--lilas-800); }
+.botao--revelar[aria-expanded="true"]:hover { background: var(--lilas-100); color: var(--lilas-900); }
+.resposta__conteudo {
+  margin-top: var(--esp-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+}
+.resposta__texto {
+  background: var(--branco);
+  border-radius: var(--raio-controle);
+  padding: var(--esp-4);
+  box-shadow: 0 0 0 1px var(--lilas-200);
+}
+.resposta__texto p { font-size: var(--fs-destaque); }
+.resposta__texto p:last-child { margin-bottom: 0; }
+.resposta .rotulo-item { color: var(--lilas-800); }
+.resposta .resposta__figura { margin: 0; }
+.resposta__ouvir { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); }
+
+/* VERDADE e MITO: palavra, ícone e estilo de borda diferentes (não depende só da cor) */
+.veredito {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+  font-weight: 700;
+  font-size: var(--fs-destaque);
+  color: var(--azul-900);
+}
+.veredito svg { width: 1.75rem; height: 1.75rem; flex-shrink: 0; }
+.veredito__palavra {
+  display: inline-block;
+  margin-left: var(--esp-1);
+  line-height: 1.3;
+  padding: var(--esp-1) var(--esp-3);
+  border-radius: var(--raio-pilula);
+  letter-spacing: 0.06em;
+  color: var(--branco);
+  /* Com texto muito ampliado em tela estreita, a palavra quebra dentro da pílula, sem sair do cartão */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.veredito > span { min-width: 0; }
+.veredito--verdade svg { color: var(--azul-700); }
+.veredito--verdade .veredito__palavra { background: var(--azul-700); border: 0.15rem solid var(--azul-700); }
+.veredito--mito svg { color: var(--lilas-800); }
+.veredito--mito .veredito__palavra { background: var(--branco); color: var(--lilas-800); border: 0.15rem dashed var(--lilas-800); }
+
+/* ---------- Navegação entre as cartas (posição e função aprovadas; só o visual segue o sistema) ---------- */
+.carta-navegacao { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); }
+.carta-navegacao__posicao { margin: 0; text-align: center; font-size: var(--fs-pequeno); color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.carta-navegacao__botoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.carta-navegacao__botao { flex: 1 1 10rem; }
+
+/* ---------- Página da atividade ---------- */
+.atividade__topo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--esp-4);
+}
+.atividade__icone {
+  width: 4rem; height: 4rem;
+  border-radius: var(--raio);
+  background: var(--cor-jogo-claro);
+  color: var(--cor-jogo-escuro);
+  display: grid; place-items: center;
+}
+.atividade__icone svg { width: 2.25rem; height: 2.25rem; }
+.atividade__sobretitulo { margin: 0 0 var(--esp-1); font-size: var(--fs-pequeno); color: var(--texto-suave); }
+.atividade__sobretitulo strong { color: var(--cor-jogo-escuro); }
+.atividade__objetivo { font-size: var(--fs-destaque); margin: 0; }
+.atividade__passos { margin: 0; padding-left: var(--esp-5); }
+.atividade__passos li { margin-bottom: var(--esp-2); padding-left: var(--esp-1); }
+.atividade__passos li:last-child { margin-bottom: 0; }
+.atividade__passos li::marker { font-weight: 700; color: var(--cor-jogo-escuro); }
+.atividade__ouvir { margin-top: var(--esp-5); }
+
+/* Lista de cartas: linhas limpas; a identificação física (MEM-01) fica discreta, em coluna fixa (ATV-04) */
+.lista-cartas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--linha);
+}
+.lista-cartas li { border-bottom: 1px solid var(--linha); }
+.link-carta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--esp-3);
+  row-gap: 0;
+  min-height: var(--alvo);
+  padding: var(--esp-3) var(--esp-2);
+  color: var(--azul-900);
+  text-decoration: none;
+  border-radius: var(--raio-controle);
+}
+.link-carta:hover { color: var(--azul-900); background: var(--cor-jogo-claro); }
+.link-carta__id {
+  flex: 0 0 4.5rem;
+  font-size: var(--fs-pequeno);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-jogo-escuro);
+  white-space: nowrap;
+}
+.link-carta__nome { flex: 1 1 12rem; min-width: 0; }
+.link-carta__seta { align-self: center; margin-left: auto; color: var(--cor-jogo-escuro); }
+.link-carta__seta svg { width: 1.25rem; height: 1.25rem; }
+
+/* Cores por jogo (aplicadas via data-jogo) */
+:root { --cor-jogo-escuro: var(--azul-700); --cor-jogo-claro: var(--azul-100); }
+[data-jogo="memoria"]         { --cor-jogo-escuro: var(--memoria-escuro); --cor-jogo-claro: var(--memoria-claro); }
+[data-jogo="verdade-ou-mito"] { --cor-jogo-escuro: var(--vom-escuro);     --cor-jogo-claro: var(--vom-claro); }
+[data-jogo="desafio"]         { --cor-jogo-escuro: var(--desafio-escuro); --cor-jogo-claro: var(--desafio-claro); }
+
+/* Créditos */
+.creditos__lista { margin: 0; display: grid; gap: var(--esp-4); }
+.creditos__lista dt { font-size: var(--fs-pequeno); font-weight: 700; color: var(--lilas-800); }
+.creditos__lista dd { margin: 0; }
+
+/* ---------- Seção expansível (Tradução em Libras) ---------- */
+.expansivel { padding-block: var(--esp-3); }
+.expansivel__titulo { margin: 0; font-size: var(--fs-h2); }
+.expansivel__abrir {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: 100%;
+  min-height: var(--alvo);
+  padding: var(--esp-2) 0;
+  border: 0;
+  background: none;
+  color: var(--azul-900);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.expansivel__abrir > span { flex: 1 1 auto; min-width: 0; }
+.expansivel__abrir svg { width: 1.5rem; height: 1.5rem; flex-shrink: 0; color: var(--cor-jogo-escuro); }
+.expansivel__abrir:hover > span { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+.expansivel__seta { transform: rotate(90deg); transition: transform 0.15s ease; }
+.expansivel__abrir[aria-expanded="true"] .expansivel__seta { transform: rotate(-90deg); }
+.expansivel__conteudo { padding: var(--esp-3) 0 var(--esp-3); }
+.expansivel__conteudo > :last-child { margin-bottom: 0; }
+/* Situação do VLibras: só aparece na tela quando o tradutor falha; nos outros estados fica para leitor de tela */
+.libras > [data-libras-status]:not([data-estado="indisponivel"]) {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.libras > [data-libras-status][data-estado="indisponivel"] { margin: var(--esp-2) 0 var(--esp-3); }
+
+/* ---------- Libras ---------- */
+.libras__passos { margin: 0 0 var(--esp-4); padding-left: var(--esp-5); }
+.libras__passos li { margin-bottom: var(--esp-1); }
+.libras__video video { width: 100%; border-radius: var(--raio-controle); background: #000; }
+.carta__secao > :last-child { margin-bottom: 0; }
+
+/* ---------- Estados de carregamento e erro ---------- */
+.carregando { text-align: center; padding: var(--esp-7) var(--esp-4); color: var(--texto-suave); font-weight: 700; }
+.erro-pagina { text-align: center; padding: var(--esp-6) var(--esp-5); }
+.erro-pagina .botao { margin-top: var(--esp-2); }
+
+/* ---------- Rodapé: centralizado, com hierarquia (ROD-01) ---------- */
+.rodape {
+  background: var(--azul-900);
+  color: #d6e8f5;
+  padding: var(--esp-6) 0;
+  font-size: var(--fs-pequeno);
+  text-align: center;
+}
+.rodape__conteudo { display: grid; justify-items: center; gap: var(--esp-2); }
+.rodape p { margin: 0; max-width: 36rem; }
+.rodape__nome { color: var(--branco); font-size: var(--fs-corpo); line-height: 1.4; }
+.rodape__libras { margin-top: var(--esp-2) !important; padding-top: var(--esp-3); border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.rodape a { color: var(--branco); }
+.rodape :focus-visible { outline-color: var(--branco); box-shadow: 0 0 0 0.5rem var(--azul-900); }
+
+/* VLibras: foco do botão oficial no mesmo padrão do site (variáveis documentadas pelo VLibras) */
+:root {
+  --vlibras-btn-focus-visible-outline: 4px solid #0b3a5b;
+  --vlibras-btn-focus-visible-shadow: 0 0 0 8px #ffffff;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Página de endereço inexistente (404.html, ERR-01) ----------
+   Mesmo cabeçalho, rodapé, fonte, paleta e espaçamentos das outras páginas. O cartão fica centralizado
+   na altura livre da tela e o rodapé desce até o fim, sem faixa vazia. */
+body.pagina-erro { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body.pagina-erro main { flex: 1 0 auto; display: flex; align-items: center; }
+body.pagina-erro main > .container { width: 100%; }
+.erro {
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: var(--esp-6) var(--recuo);
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+.erro__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--esp-4);
+  border-radius: 50%;
+  background: var(--azul-100);
+  color: var(--azul-700);
+}
+.erro__icone svg { width: 2.25rem; height: 2.25rem; }
+.erro h1 { margin-bottom: var(--esp-3); }
+.erro__texto { max-width: 26rem; margin: 0 auto var(--esp-2); }
+.erro__dica { max-width: 26rem; margin: 0 auto var(--esp-5); color: var(--texto-suave); }
+.erro__acao { width: 100%; max-width: 20rem; }
+
+/* ---------- Botão externo "Fechar Libras" (js/libras.js) ----------
+   Aparece só com a janela do VLibras aberta, posicionado ao lado dela pelo script. */
+.fechar-libras {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647; /* mesma camada do VLibras; fica por cima por vir depois no documento */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.1rem;
+  border: 0.125rem solid var(--branco);
+  border-radius: 999px;
+  background: var(--azul-900);
+  color: var(--branco);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 0.35rem 1.25rem rgba(11, 58, 91, 0.35);
+}
+.fechar-libras:hover { background: var(--azul-700); }
+.fechar-libras svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+.fechar-libras:focus-visible {
+  outline: 0.25rem solid var(--azul-900);
+  outline-offset: 0.2rem;
+  box-shadow: 0 0 0 0.5rem var(--branco);
+}
+
+/* ---------- Espaço para o botão flutuante do VLibras (celular) ----------
+   O botão oficial (40 px) fica fixo no meio da lateral direita, a ~10 px da borda.
+   Em telas estreitas, os blocos com controles ganham uma faixa livre à direita,
+   aplicada uma só vez por bloco, para que nenhum controle fique por baixo dele. */
+@media (max-width: 39.99em) {
+  .bloco, .jogo, .carta__topo, .carta__secao {
+    padding-right: max(var(--recuo), 40px);
+  }
+  /* A abertura é centralizada: a faixa livre vale dos dois lados, para manter o eixo */
+  .abertura { padding-inline: 40px; }
+  .carta__figura { margin-right: max(var(--recuo), 40px); }
+  .voltar { margin-right: 40px; }
+  /* Resposta no celular (RES-02): sem caixa branca dentro da seção lilás. O texto usa a largura da
+     seção, sem somar o preenchimento da caixa à faixa do VLibras; no computador a caixa continua. */
+  .resposta__texto { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  .rodape .container { padding-inline: 3rem; }
+  /* O nome do grupo continua para leitor de tela; os três botões ficam ao lado da marca (CAB-02) */
+  .tamanho-texto__rotulo {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tamanho-texto { gap: var(--esp-1); }
+  .botao-tamanho { min-width: 2.75rem; min-height: 2.75rem; }
+}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 40em) {
+  :root { --recuo: var(--esp-6); }
+  .container { padding-inline: var(--esp-5); }
+  .container--leitura { max-width: calc(var(--largura-leitura) + 2 * var(--esp-5)); }
+  h1 { font-size: 2.25rem; }
+  :root { --fs-capa: 3rem; }
+  .abertura { padding-block: var(--esp-7); }
+  .carta__topo h1.carta__titulo--longo { font-size: 1.625rem; }
+  .player .botao--principal { width: auto; justify-self: start; min-width: 16rem; }
+  .botao--revelar { width: auto; min-width: 16rem; }
+  .creditos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carta-navegacao__botoes { justify-content: center; }
+  .carta-navegacao__botao { flex: 0 1 14rem; }
+}
+
+/* Tablet: cartões de atividade horizontais, um por linha, botão à direita (INI-03) */
+@media (min-width: 40em) and (max-width: 61.99em) {
+  .jogo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--esp-6); row-gap: var(--esp-3); }
+  .jogo__cabeca { grid-column: 1; }
+  .jogo__descricao { grid-column: 1; }
+  .jogo__abrir { grid-column: 2; grid-row: 1 / span 2; width: auto; min-width: 15rem; margin-top: 0; }
+}
+
+@media (min-width: 56em) {
+  .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .passo { flex-direction: column; gap: var(--esp-3); }
+}
+
+@media (min-width: 62em) {
+  .jogos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Três colunas: ícone acima do título, para os nomes caberem numa linha e tudo alinhar */
+  .jogo__cabeca { grid-template-columns: minmax(0, 1fr); row-gap: var(--esp-4); }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .onda { animation: none; }
+}
+
+/* ---------- Alto contraste do sistema (Windows) ---------- */
+@media (forced-colors: active) {
+  .botao, .botao-tamanho, .link-carta { border: 2px solid ButtonText; }
+  .expansivel__abrir { color: ButtonText; }
+  .veredito__palavra { border: 2px solid CanvasText; }
+  .botao[disabled], .botao[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  .aviso, .carta, .jogo, .bloco { border: 1px solid CanvasText; }
+  .player__barra { appearance: auto; -webkit-appearance: auto; }
+  .player__mais { border: 2px solid ButtonText; }
+  .velocidade select { appearance: auto; -webkit-appearance: auto; background-image: none; padding-right: var(--esp-3); }
+}
+
+/* Celular: marca em até duas linhas ao lado do controle de tamanho. O subtítulo continua no nome
+   do link para leitor de tela e aparece logo abaixo, no título da página. */
+@media (max-width: 29.99em) {
+  .marca__titulo { font-size: 1rem; }
+  .marca__subtitulo {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
