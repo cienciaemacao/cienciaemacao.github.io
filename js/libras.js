@@ -114,19 +114,29 @@
         var janela = nativo;
         while (janela && janela.nodeType === 1 && getComputedStyle(janela).position !== "fixed") janela = janela.parentElement;
         if (!janela || janela.nodeType !== 1 || parseFloat(getComputedStyle(janela).opacity) < 0.05) continue;
-        return { nativo: nativo, janela: janela, controles: controlesVisiveis(raiz) };
+        return { nativo: nativo, janela: janela, controles: controlesVisiveis(raiz, janela) };
       }
       return null;
     }
 
-    // Retângulos dos botões nativos visíveis, para o nosso botão nunca ficar por cima deles
-    function controlesVisiveis(raiz) {
+    /* Retângulos dos botões nativos visíveis, para o nosso botão nunca ficar por cima deles.
+       Em lista.camadas, as camadas flutuantes da janela que contêm esses botões (primeiro
+       ancestral com position absolute ou fixed antes da janela), como o aviso de coleta de
+       dados do VLibras, que cobre a barra de controles até a pessoa responder. Só o
+       posicionamento CSS é usado, sem depender de nomes de classe do widget. */
+    function controlesVisiveis(raiz, janela) {
       var lista = [];
+      var camadas = [];
       raiz.querySelectorAll("button").forEach(function (b) {
         var r = b.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0 && r.right > 0 && r.left < window.innerWidth && r.bottom > 0 && r.top < window.innerHeight &&
-          !b.closest('[aria-hidden="true"], [inert]')) lista.push(r);
+        if (!(r.width > 0 && r.height > 0 && r.right > 0 && r.left < window.innerWidth && r.bottom > 0 && r.top < window.innerHeight &&
+          !b.closest('[aria-hidden="true"], [inert]'))) return;
+        lista.push(r);
+        var c = b.parentElement;
+        while (c && c !== janela && !/^(absolute|fixed)$/.test(getComputedStyle(c).position)) c = c.parentElement;
+        if (c && c !== janela && camadas.indexOf(c) < 0) camadas.push(c);
       });
+      lista.camadas = camadas.map(function (c) { return c.getBoundingClientRect(); });
       return lista;
     }
 
@@ -157,7 +167,8 @@
     /* Escolhe onde mostrar o botão, na ordem:
        1) espaço livre ao lado da janela (abaixo, acima, à esquerda, à direita), sem tocá-la;
        2) janela expandida (ocupa a tela): canto inferior acima da barra de controles do
-          VLibras, longe da legenda e do rosto do avatar; nunca por cima de um botão nativo. */
+          VLibras, longe da legenda e do rosto do avatar; nunca por cima de um botão nativo
+          nem de uma camada flutuante que cubra essa barra (aviso de coleta de dados). */
     function posicionar(p, controles) {
       var vw = window.innerWidth;
       var vh = window.innerHeight;
@@ -175,6 +186,15 @@
       controles.forEach(function (r) { if (r.bottom > maisBaixo) maisBaixo = r.bottom; });
       var topoBarra = maisBaixo;
       controles.forEach(function (r) { if (r.bottom >= maisBaixo - 4 && r.top < topoBarra) topoBarra = r.top; });
+      // Camada flutuante por cima da barra (ex.: aviso de coleta de dados): o botão vai para cima
+      // dela e nunca a cobre; respondido o aviso, a camada some e o botão volta para cima da barra
+      var faixaDaBarra = topoBarra;
+      (controles.camadas || []).forEach(function (r) {
+        if (r.width > 0 && r.height > 0 && r.top < maisBaixo && r.bottom > faixaDaBarra) {
+          if (r.top < topoBarra) topoBarra = r.top;
+          controles.push(r);
+        }
+      });
       var acimaDaBarra = Math.min(topoBarra, vh) - h - m;
       candidatos.push([m, acimaDaBarra, false], [vw - w - m, acimaDaBarra, false], [m, vh - h - m, false]);
 
