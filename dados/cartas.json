@@ -77,59 +77,59 @@
 
     {
       "id": "vom-01", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
-      "titulo": "O vapor de água invisível que sai da panela quente está no estado gasoso.",
+      "titulo": "O gelo é água no estado sólido.",
       "texto": [],
-      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "O vapor de água é água no estado gasoso. Ele não pode ser visto a olho nu. A parte branca que podemos observar acima de uma panela quente é formada principalmente por pequenas gotículas de água líquida." }] },
-      "audio": "audios/vom-01.mp3", "audioResposta": "audios/vom-01-resposta.mp3", "imagem": null, "imagemAlt": "", "imagemResposta": "imagens/cartas/vom-01-resposta.webp", "imagemRespostaAlt": "Panela com água fervendo sobre o fogão aceso, com bolhas na superfície. Logo acima da água, modelos ampliados de moléculas de água, cada uma com um átomo de oxigênio e dois de hidrogênio, representam o vapor de água, que é invisível. Mais acima aparece a névoa branca. Um detalhe ampliado mostra que ela é formada por pequenas gotículas de água líquida."
+      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "O gelo é água no estado sólido, com forma própria." }] },
+      "audio": "audios/vom-01.mp3", "audioResposta": "audios/vom-01-resposta.mp3", "imagem": null, "imagemAlt": ""
     },
     {
       "id": "vom-02", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
-      "titulo": "A roupa seca porque a água desaparece.",
+      "titulo": "A água desaparece quando seca uma roupa.",
       "texto": [],
-      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "A água passa para o estado gasoso e se mistura com o ar. Esse processo é chamado de evaporação." }] },
+      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "A água não desaparece: ela evapora e passa para o estado gasoso." }] },
       "audio": "audios/vom-02.mp3", "audioResposta": "audios/vom-02-resposta.mp3", "imagem": null, "imagemAlt": ""
     },
     {
       "id": "vom-03", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
-      "titulo": "As gotinhas que aparecem do lado de fora de um copo gelado vêm do ar.",
+      "titulo": "O gelo derrete quando fica fora do congelador.",
       "texto": [],
-      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "O vapor de água presente no ar esfria ao tocar o copo gelado. Ele se transforma em pequenas gotinhas de água." }] },
-      "audio": "audios/vom-03.mp3", "audioResposta": "audios/vom-03-resposta.mp3", "imagem": "imagens/cartas/vom-03.webp", "imagemAlt": "Copo com água e gelo, com gotinhas de água do lado de fora."
+      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "Fora do congelador, o gelo pode receber calor e derreter, passando ao estado líquido." }] },
+      "audio": "audios/vom-03.mp3", "audioResposta": "audios/vom-03-resposta.mp3", "imagem": null, "imagemAlt": ""
     },
     {
       "id": "vom-04", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
-      "titulo": "A água só passa para o estado gasoso quando ferve.",
+      "titulo": "A água só evapora quando está quente.",
       "texto": [],
-      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "A água também pode evaporar sem ferver. Isso acontece quando a roupa seca no varal." }] },
+      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "A água pode evaporar mesmo sem ferver ou estar muito quente." }] },
       "audio": "audios/vom-04.mp3", "audioResposta": "audios/vom-04-resposta.mp3", "imagem": null, "imagemAlt": ""
     },
     {
       "id": "vom-05", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
-      "titulo": "Quando o sorvete derrete, acontece a fusão.",
+      "titulo": "A água pode virar gelo quando é congelada.",
       "texto": [],
-      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "A fusão acontece quando um material passa do estado sólido para o líquido. O calor ajuda nesse processo." }] },
+      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "No congelamento, a água passa do estado líquido para o sólido. Esse processo é chamado solidificação." }] },
       "audio": "audios/vom-05.mp3", "audioResposta": "audios/vom-05-resposta.mp3", "imagem": null, "imagemAlt": ""
     },
     {
       "id": "vom-06", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
-      "titulo": "O gelo é feito de uma água diferente da água líquida.",
+      "titulo": "As nuvens são feitas de fumaça.",
       "texto": [],
-      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "O gelo e a água líquida são a mesma substância. A diferença está no estado físico." }] },
-      "audio": "audios/vom-06.mp3", "audioResposta": "audios/vom-06-resposta.mp3", "imagem": null, "imagemAlt": "", "imagemResposta": "imagens/cartas/vom-06-resposta.webp", "imagemRespostaAlt": "Cubo de gelo derretendo ao lado de um copo com água. Duas setas ligam o gelo ao copo, nos dois sentidos: os dois são água, em estados físicos diferentes."
+      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "As nuvens são formadas por pequenas gotículas de água, cristais de gelo ou ambos, não por fumaça." }] },
+      "audio": "audios/vom-06.mp3", "audioResposta": "audios/vom-06-resposta.mp3", "imagem": null, "imagemAlt": "", "imagemResposta": "imagens/cartas/vom-06-resposta.webp", "imagemRespostaAlt": "Nuvem no céu. Um detalhe ampliado mostra que ela é formada por pequenas gotinhas de água e cristais de gelo."
     },
     {
       "id": "vom-07", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
-      "titulo": "Quando colocamos água no congelador, ela vira gelo. Isso é solidificação.",
+      "titulo": "A água líquida toma a forma do recipiente.",
       "texto": [],
-      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "A água perde calor e passa do estado líquido para o sólido. Esse processo é chamado de solidificação." }] },
+      "resposta": { "veredito": "VERDADE", "itens": [{ "rotulo": "Explicação", "texto": "A água líquida não tem forma própria e assume a forma do recipiente." }] },
       "audio": "audios/vom-07.mp3", "audioResposta": "audios/vom-07-resposta.mp3", "imagem": null, "imagemAlt": ""
     },
     {
       "id": "vom-08", "jogo": "verdade-ou-mito", "rotulo": "Afirmação",
-      "titulo": "As nuvens são feitas de fumaça de aviões.",
+      "titulo": "Quando o gelo derrete, ele vira outra substância.",
       "texto": [],
-      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "As nuvens são formadas por pequenas gotinhas de água e cristais de gelo. Elas fazem parte do ciclo da água." }] },
-      "audio": "audios/vom-08.mp3", "audioResposta": "audios/vom-08-resposta.mp3", "imagem": null, "imagemAlt": "", "imagemResposta": "imagens/cartas/vom-08-resposta.webp", "imagemRespostaAlt": "Nuvem no céu. Um detalhe ampliado mostra que ela é formada por pequenas gotinhas de água e cristais de gelo."
+      "resposta": { "veredito": "MITO", "itens": [{ "rotulo": "Explicação", "texto": "Quando o gelo derrete, continua sendo água; ocorre apenas uma mudança do estado sólido para o líquido." }] },
+      "audio": "audios/vom-08.mp3", "audioResposta": "audios/vom-08-resposta.mp3", "imagem": null, "imagemAlt": "", "imagemResposta": "imagens/cartas/vom-08-resposta.webp", "imagemRespostaAlt": "Cubo de gelo derretendo ao lado de um copo com água. Duas setas ligam o gelo ao copo, nos dois sentidos: os dois são água, em estados físicos diferentes."
     },
 
     {
